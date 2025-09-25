@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharishi Public School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9f7; /* Soft white/green background */
+        }
+        .chat-message.ai {
+            align-self: flex-start;
+        }
+        .chat-message.user {
+            align-self: flex-end;
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .chat-bubble.user {
+            background-color: #d1fae5;
+            color: #10b981;
+            border-bottom-right-radius: 5px;
+        }
+        .chat-bubble.ai {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            border-bottom-left-radius: 5px;
+        }
+        .section-header {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            margin: auto;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            background-color: #10b981;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #059669;
+        }
+    </style>
+</head>
+<body id="home" class="text-gray-800">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white bg-opacity-90 backdrop-blur-sm shadow-md rounded-b-xl p-4 md:p-6 mb-8">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                <img src="uploaded:34014146_378105846030626_6233257724260384768_n.jpg-849ac75d-7845-4d29-af7d-d8b610f7b158" alt="Maharishi Public School Logo" class="w-12 h-12 rounded-full shadow-lg">
+                <h1 class="text-2xl md:text-3xl font-bold text-green-800">Maharishi Public School</h1>
+            </div>
+            <nav class="space-x-4 md:space-x-8 text-sm md:text-base font-semibold">
+                <a href="#home" class="text-gray-600 hover:text-green-600 transition duration-300">Home</a>
+                <a href="#about" class="text-gray-600 hover:text-green-600 transition duration-300">About Us</a>
+                <a href="#principal-message" class="text-gray-600 hover:text-green-600 transition duration-300">Principal's Message</a>
+                <a href="#curriculum-activities" class="text-gray-600 hover:text-green-600 transition duration-300">Curriculum & Activities</a>
+                <a href="#gallery" class="text-gray-600 hover:text-green-600 transition duration-300">Gallery</a>
+                <a href="#admissions" class="text-gray-600 hover:text-green-600 transition duration-300">Admissions</a>
+                <a href="#contact" class="text-gray-600 hover:text-green-600 transition duration-300">Contact</a>
+                <a href="#login" class="text-green-600 font-bold hover:text-green-800 transition duration-300">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-green-600 to-green-800 text-white p-8 md:p-16 rounded-xl shadow-lg mb-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">Empowering Minds, Shaping Futures</h2>
+            <p id="welcomeMessage" class="text-base md:text-xl font-light mb-6">
+                Welcome to Maharishi Public School, where we foster a nurturing and stimulating environment for holistic education.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4">
+                <a href="#admissions" class="inline-block bg-white text-green-600 font-bold py-3 px-6 rounded-full shadow-lg hover:bg-gray-100 transition duration-300">
+                    Learn More
+                </a>
+                <button id="generateMessageBtn" class="inline-block bg-white text-green-600 font-bold py-3 px-6 rounded-full shadow-lg hover:bg-gray-100 transition duration-300">
+                    ✨ Generate a new welcome message
+                </button>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">About Our School</h3>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <img src="uploaded:unnamed.jpg-401e755b-59b2-493e-9949-c14a1d38ee27" alt="Students in the school" class="rounded-xl shadow-md">
+                </div>
+                <div>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        Maharishi Public School, established in 2002, is dedicated to providing a high-quality education from **Nursery to 8th**. We are affiliated with the **MP Board** and offer education in **English medium**. Our experienced faculty and modern facilities ensure a well-rounded learning experience for every student.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        We believe in fostering curiosity and critical thinking, preparing our students not just for examinations, but for life itself. We strive to create a community where every student feels valued and supported.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Principal's Message Section -->
+        <section id="principal-message" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">A Message from the Principal</h3>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="flex justify-center md:justify-start">
+                    <img src="uploaded:DSC_0075.JPG-f591fcb3-aab2-44f0-8588-945b75b94ce7" alt="Principal Shiv Sharma" class="w-64 h-auto rounded-full shadow-lg">
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-green-700 mb-2">Mr. Shiv Sharma</h4>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        "Welcome to Maharishi Public School. Our mission is to provide an educational environment that encourages every student to discover their full potential. We are committed to nurturing creativity, critical thinking, and a sense of responsibility in all our students. We look forward to partnering with you in your child's educational journey."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum & Activities Section -->
+        <section id="curriculum-activities" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">Curriculum & Activities</h3>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        Our curriculum is designed to provide a comprehensive education that balances academic excellence with personal growth. We offer a wide range of subjects and activities to help students explore their interests and talents.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Beyond the classroom, students can participate in various co-curricular activities, including sports, art, music, and debate clubs. We believe these activities are crucial for developing leadership, teamwork, and confidence.
+                    </p>
+                </div>
+                <div>
+                    <img src="https://placehold.co/600x400/98d89e/fff?text=Curricular+Activities" alt="Students engaged in activities" class="rounded-xl shadow-md">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section id="gallery" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">Gallery</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <img src="uploaded:school.webp-4e096187-8d13-45b7-b493-114403cb226c" alt="Students in a school prayer" class="rounded-xl shadow-md w-full h-auto">
+                <img src="uploaded:slider1.webp-72451e4d-9ec1-443f-bc43-984ff561e12b" alt="Students in an art class" class="rounded-xl shadow-md w-full h-auto">
+                <img src="uploaded:unnamed.jpg-401e755b-59b2-493e-9949-c14a1d38ee27" alt="Students and teachers on campus" class="rounded-xl shadow-md w-full h-auto">
+            </div>
+        </section>
+
+        <!-- Admissions Section -->
+        <section id="admissions" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">Admissions</h3>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                        Our admissions process is designed to be simple and transparent. We welcome prospective students and their families to visit our campus and learn more about our programs.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 text-lg">
+                        <li>Admission forms available online.</li>
+                        <li>Entrance test dates will be announced shortly.</li>
+                        <li>Merit-based admissions.</li>
+                        <li>Limited seats available.</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://placehold.co/600x400/fbbf24/1f2937?text=Admissions" alt="Admissions process illustration" class="rounded-xl shadow-md">
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini-powered Admissions Assistant -->
+        <section id="ai-assistant" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">Admissions Assistant ✨</h3>
+            <div class="flex flex-col h-96 bg-gray-100 rounded-lg p-4 overflow-y-auto mb-4" id="chatbox">
+                <div class="chat-message ai">
+                    <div class="chat-bubble ai">
+                        Hello! I'm your AI admissions assistant. I can answer your questions about Maharishi Public School.
+                    </div>
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <input type="text" id="userInput" placeholder="Ask a question..." class="flex-grow rounded-full p-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <button id="sendBtn" class="bg-green-600 text-white rounded-full p-3 shadow-md hover:bg-green-700 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Login Section -->
+        <section id="login" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <div class="login-card">
+                <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">Secure Login</h3>
+                <form action="#" method="POST" class="space-y-4">
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                        <input type="text" id="username" name="username" class="input-field mt-1" placeholder="Enter your username" required>
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="password" name="password" class="input-field mt-1" placeholder="Enter your password" required>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn-primary">
+                            Log In
+                        </button>
+                    </div>
+                </form>
+                <p class="text-center text-sm text-gray-500 mt-4">This is a demonstration form. Functionality requires a back-end system.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="bg-white p-6 md:p-10 rounded-xl shadow-md mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center">Contact Us</h3>
+            <div class="text-center space-y-4 text-lg">
+                <p class="text-gray-700 font-semibold">
+                    We would love to hear from you. Feel free to reach out with any questions.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center md:space-x-8 space-y-4 md:space-y-0">
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="font-bold text-green-600">Address:</p>
+                        <p class="text-gray-700">Arihant Vihar Rd, colony, first phase, Vidisha, Madhya Pradesh 464001</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="font-bold text-green-600">Email:</p>
+                        <a href="mailto:maharishipublicschool10@gmail.com" class="text-gray-700 hover:underline">maharishipublicschool10@gmail.com</a>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="font-bold text-green-600">Phone:</p>
+                        <p class="text-gray-700">
+                           <a href="tel:8085867533" class="hover:underline">8085867533</a><br>
+                           <a href="tel:7898914499" class="hover:underline">7898914499</a>
+                        </p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="font-bold text-green-600">Follow Us:</p>
+                        <a href="https://www.facebook.com/MaharishiPublicSchool" target="_blank" rel="noopener noreferrer" class="text-gray-700 hover:underline flex items-center space-x-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-green-600">
+                               <path d="M22.675 0h-21.35c-0.732 0-1.325 0.593-1.325 1.325v21.35c0 0.732 0.593 1.325 1.325 1.325h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463 0.099 2.795 0.143v3.24l-1.918 0.001c-1.504 0-1.795 0.715-1.795 1.763v2.313h3.587l-0.467 3.622h-3.12v9.294h6.117c0.732 0 1.325-0.593 1.325-1.325v-21.35c0-0.732-0.593-1.325-1.325-1.325z"/>
+                           </svg>
+                           <span>Facebook</span>
+                       </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white p-4 md:p-6 text-center rounded-t-xl mt-8">
+        <p class="text-sm md:text-base">&copy; 2024 Maharishi Public School. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Gemini API integration script
+        const apiKey = ""; // Keep this empty. The system will provide the key at runtime.
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+        
+        const chatbox = document.getElementById('chatbox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const generateMessageBtn = document.getElementById('generateMessageBtn');
+        const welcomeMessageElement = document.getElementById('welcomeMessage');
+        const loginForm = document.querySelector('#login form');
+
+        // Function to add a new message to the chatbox
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chat-message', isUser ? 'user' : 'ai');
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.classList.add('chat-bubble', isUser ? 'user' : 'ai');
+            bubbleDiv.textContent = text;
+            messageDiv.appendChild(bubbleDiv);
+            chatbox.appendChild(messageDiv);
+            chatbox.scrollTop = chatbox.scrollHeight; // Auto-scroll to the latest message
+        }
+
+        // Function to call the Gemini API
+        async function getGeminiResponse(prompt) {
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: {
+                    parts: [{ text: "You are a helpful and friendly admissions assistant for Maharishi Public School. Keep your answers concise, encouraging, and informative. The school is located at Arihant Vihar Rd, colony, first phase, Vidisha, Madhya Pradesh 464001, offers classes from Nursery to 8th, is MP Board affiliated, and has been operating since 2002." }]
+                },
+            };
+
+            let response;
+            try {
+                // Fetch call with exponential backoff
+                for (let i = 0; i < 3; i++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        break;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                }
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't get a response. Please try again.";
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                return "Sorry, something went wrong. Please try again later.";
+            }
+        }
+
+        // Handle user input
+        sendBtn.addEventListener('click', async () => {
+            const prompt = userInput.value.trim();
+            if (prompt === "") return;
+
+            addMessage(prompt, true); // Display user's message
+            userInput.value = "";
+            userInput.disabled = true;
+            sendBtn.disabled = true;
+
+            const response = await getGeminiResponse(prompt);
+            addMessage(response, false); // Display AI's response
+
+            userInput.disabled = false;
+            sendBtn.disabled = false;
+            userInput.focus();
+        });
+
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendBtn.click();
+            }
+        });
+
+        // Handle welcome message generation
+        generateMessageBtn.addEventListener('click', async () => {
+            const prompt = "Generate a short and inspiring welcome message for a school website homepage. The school is Maharishi Public School, which focuses on empowering minds and shaping futures.";
+            generateMessageBtn.disabled = true;
+            welcomeMessageElement.textContent = "Generating a new message...";
+
+            const response = await getGeminiResponse(prompt);
+            welcomeMessageElement.textContent = response;
+            generateMessageBtn.disabled = false;
+        });
+
+        // Prevent the form from submitting and reloading the page
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real application, this is where you would handle login logic
+            // like sending the username and password to a server.
+            console.log("Login form submitted. (This is for demonstration purposes only)");
+        });
+
+    </script>
+
+</body>
+</html>
